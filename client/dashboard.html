@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - Dashboard</title>
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN (for buttons and card decorations) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">
+        <i class="bi bi-check2-square"></i> TaskManager
+      </a>
+      
+      <!-- Responsive Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <!-- Center/Left info: Username display -->
+        <span class="navbar-text ms-auto me-3 d-none d-lg-inline">
+          <i class="bi bi-person-circle"></i> Welcome, <span id="username-display" class="fw-semibold">User</span>
+        </span>
+        
+        <div class="d-flex align-items-center gap-3">
+          <!-- Dark Mode Toggle Switch -->
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="darkModeToggle">
+            <label class="form-check-label" for="darkModeToggle">
+              <i class="bi bi-moon-stars-fill"></i> Dark Mode
+            </label>
+          </div>
+          
+          <!-- Log Out Button -->
+          <button id="logout-btn" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container pb-5">
+    
+    <!-- Mobile-only Welcome message -->
+    <div class="d-block d-lg-none mb-3">
+      <p class="fs-5">Welcome, <span id="username-display-mobile" class="fw-semibold">User</span>!</p>
+    </div>
+
+    <!-- Alert Box for feedback notifications -->
+    <div id="dashboard-alert" class="alert d-none" role="alert"></div>
+
+    <!-- 1. DASHBOARD STATS ROW -->
+    <div class="row g-3 mb-4">
+      <!-- Total Tasks Card -->
+      <div class="col-6 col-md-3">
+        <div class="card p-3 stat-card-total h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-uppercase text-muted small mb-1">Total Tasks</h6>
+              <h3 id="stat-total" class="fw-bold mb-0">0</h3>
+            </div>
+            <span class="fs-2 text-primary"><i class="bi bi-list-task"></i></span>
+          </div>
+        </div>
+      </div>
+      <!-- Pending Tasks Card -->
+      <div class="col-6 col-md-3">
+        <div class="card p-3 stat-card-pending h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-uppercase text-muted small mb-1">Pending</h6>
+              <h3 id="stat-pending" class="fw-bold mb-0">0</h3>
+            </div>
+            <span class="fs-2 text-warning"><i class="bi bi-hourglass-split"></i></span>
+          </div>
+        </div>
+      </div>
+      <!-- In Progress Tasks Card -->
+      <div class="col-6 col-md-3">
+        <div class="card p-3 stat-card-inprogress h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-uppercase text-muted small mb-1">In Progress</h6>
+              <h3 id="stat-inprogress" class="fw-bold mb-0">0</h3>
+            </div>
+            <span class="fs-2 text-info"><i class="bi bi-play-circle"></i></span>
+          </div>
+        </div>
+      </div>
+      <!-- Completed Tasks Card -->
+      <div class="col-6 col-md-3">
+        <div class="card p-3 stat-card-completed h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-uppercase text-muted small mb-1">Completed</h6>
+              <h3 id="stat-completed" class="fw-bold mb-0">0</h3>
+            </div>
+            <span class="fs-2 text-success"><i class="bi bi-check-circle"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TOOLBAR: SEARCH, FILTER & ADD TASK -->
+    <div class="card p-3 mb-4 shadow-sm">
+      <div class="row g-3 align-items-center">
+        <!-- Search bar -->
+        <div class="col-12 col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" id="search-input" class="form-control border-start-0" placeholder="Search tasks by title...">
+          </div>
+        </div>
+        
+        <!-- Status filter -->
+        <div class="col-6 col-md-3">
+          <select id="status-filter" class="form-select">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <!-- Add Task trigger button -->
+        <div class="col-6 col-md-4 text-end">
+          <button class="btn btn-primary w-100 d-md-inline-block w-md-auto" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+            <i class="bi bi-plus-circle-fill"></i> Add New Task
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. TASKS GRID -->
+    <div class="row g-3" id="tasks-container">
+      <!-- Loading state placeholder -->
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted mt-2">Loading your tasks...</p>
+      </div>
+    </div>
+
+  </div> <!-- /container -->
+
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal fade" id="addTaskModal" tabindex="-1" aria-labelledby="addTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-primary" id="addTaskModalLabel">Add New Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="add-task-form">
+          <div class="modal-body">
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="add-title" class="form-label">Task Title</label>
+              <input type="text" class="form-control" id="add-title" placeholder="e.g. Write documentation" required>
+            </div>
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="add-desc" class="form-label">Description (Optional)</label>
+              <textarea class="form-control" id="add-desc" rows="3" placeholder="Describe the task details..."></textarea>
+            </div>
+            <!-- Status -->
+            <div class="mb-3">
+              <label for="add-status" class="form-label">Status</label>
+              <select class="form-select" id="add-status">
+                <option value="Pending" selected>Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn id-close btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- EDIT TASK MODAL -->
+  <div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-primary" id="editTaskModalLabel">Edit Task Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="edit-task-form">
+          <div class="modal-body">
+            <!-- Hidden Task ID input -->
+            <input type="hidden" id="edit-task-id">
+            
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="edit-title" class="form-label">Task Title</label>
+              <input type="text" class="form-control" id="edit-title" required>
+            </div>
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="edit-desc" class="form-label">Description</label>
+              <textarea class="form-control" id="edit-desc" rows="3"></textarea>
+            </div>
+            <!-- Status -->
+            <div class="mb-3">
+              <label for="edit-status" class="form-label">Status</label>
+              <select class="form-select" id="edit-status">
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Bootstrap 5 JavaScript Bundle with Popper CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Frontend Dashboard Logic -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
